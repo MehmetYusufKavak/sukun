@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16365f">
+<title>Sükûn</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#16365f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sükûn">
+<script>try{if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}}catch(e){}</script>
+
+<meta name="claude:search" content="Sükûn, namaz vakitleri, zikirmatik, Esmâü'l-Hüsnâ ve günlük ibadet takibini bir araya getiren bir mobil uygulama. Vakitleri işaretler, kaza takibi yapar, tesbih çeker, 99 esmayı ebced değerleriyle okur, kıble yönünü bulur ve niyet defteri tutarsınız. İznik çinisi mavisi ve mercan kırmızısıyla tasarlanmış, açık ve koyu temalı bir İslami yaşam uygulaması.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Gelasio:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#0b1420);--card:light-dark(#ffffff,#13202f);--ink:light-dark(#14213a,#e9eef5);--mut:light-dark(#5d6b80,#9aa9bd);
+--line:light-dark(#e6e0d3,#21324a);--lapis:light-dark(#16365f,#7fb2ef);--lapisBg:#16365f;--tq:light-dark(#0f8b8d,#3cc4c2);--coral:light-dark(#c4412f,#ff7a63);
+--soft:light-dark(#eef2f8,#1a2a3e);--gold:light-dark(#b8862b,#e3b65a);--fs:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-fs="1"]{--fs:1.08}:root[data-fs="2"]{--fs:1.17}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(16px*var(--fs))}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+h1,h2,h3{font-family:Gelasio,Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+h1{font-size:2rem}h2{font-size:1.3rem}h3{font-size:1.05rem}
+.ar{font-family:Amiri,serif;direction:rtl}
+.app{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:6px 0 16px}
+.sub{color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:12px}
+.sp{justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--soft);font-size:.82rem;font-weight:700;color:var(--lapis)}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;background:var(--soft);font-weight:700;color:var(--lapis)}
+.btn.p{background:var(--lapisBg);color:#fff}.btn.c{background:var(--coral);color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 10px}
+.sec a{color:var(--tq);font-weight:700;font-size:.9rem;text-decoration:none}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;color:#fff;padding:20px;background:#16365f;margin-bottom:14px;isolation:isolate}
+.hero .pat{position:absolute;inset:0;z-index:-1;opacity:.22}
+.hero .glow{position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(#3cc4c2aa,transparent 70%);z-index:-1}
+.hero small{opacity:.8;font-weight:600}
+.cd{font:800 3.1rem/1 Manrope;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:6px 0 8px}
+.vk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:16px}
+.vk div{text-align:center;padding:8px 2px;border-radius:12px;font-size:.72rem;opacity:.75}
+.vk b{display:block;font-size:.95rem;font-variant-numeric:tabular-nums}
+.vk .now{background:#ffffff26;opacity:1;box-shadow:inset 0 0 0 1px #ffffff55}
+.vk .gone{opacity:.45}
+.bar{height:6px;border-radius:9px;background:#ffffff30;overflow:hidden}.bar i{display:block;height:100%;background:#ff9a85;border-radius:9px}
+/* rings */
+.rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.ring{position:relative;width:62px;height:62px;margin:0 auto 6px}
+.ring>svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.85rem}
+.rings span{font-size:.78rem;color:var(--mut);font-weight:600}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;font-weight:700;text-align:center;padding:10px 2px;border-radius:18px;background:var(--card);border:1px solid var(--line);min-height:44px}
+.tile i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--lapis)}
+.tile svg{width:22px;height:22px}
+/* scrollers */
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.hs>*{scroll-snap-align:start;flex:0 0 auto}
+.day{width:168px;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.day b{font:800 1.6rem Manrope;color:var(--coral)}.day.k b{color:var(--gold)}
+.quote{border-radius:22px;padding:18px;background:linear-gradient(135deg,var(--soft),var(--card));border:1px solid var(--line)}
+.quote p{font-family:Gelasio,serif;font-size:1.15rem;margin:0 0 8px;line-height:1.4}
+/* prayer list */
+.pl{display:flex;align-items:center;gap:14px;padding:14px 12px;border-bottom:1px solid var(--line)}
+.pl:last-child{border:0}
+.pl .t{margin-left:auto;font:800 1.25rem Manrope;font-variant-numeric:tabular-nums}
+.pl.now{background:var(--lapisBg);color:#fff;border-radius:16px;border-color:transparent}
+.pl.now .sub{color:#d5e2f3}
+.ck{width:40px;height:40px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;transition:.2s}
+.ck.on{background:var(--tq);border-color:var(--tq);color:#fff}
+.pl.now .ck{border-color:#ffffff70}
+.ck svg{width:20px}
+.week{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:5px;font-size:.72rem;align-items:center;text-align:center}
+.week i{display:block;height:20px;border-radius:6px;background:var(--soft)}.week i.on{background:var(--tq)}.week i.kz{background:color-mix(in srgb,var(--coral) 45%,transparent)}
+.kz-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kz{padding:12px;border-radius:16px;background:var(--soft)}
+.kz .row button{width:44px;height:44px;border-radius:12px;background:var(--card);font-size:1.3rem;font-weight:800;color:var(--lapis)}
+.kz strong{font:800 1.5rem Manrope;flex:1;text-align:center}
+select,input[type=text],input[type=number],textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px}
+textarea{min-height:96px;resize:vertical}
+/* zikir */
+.tap{width:min(78vw,300px);aspect-ratio:1;margin:10px auto 18px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 35% 30%,#2a5a92,#16365f 65%);color:#fff;box-shadow:0 18px 40px -18px #16365f,inset 0 -8px 20px #0003;user-select:none;touch-action:manipulation}
+.tap:active{transform:scale(.97)}
+.tap svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.tap .n{font:800 4.2rem/1 Manrope;font-variant-numeric:tabular-nums}
+.tap .ar{font-size:1.6rem}
+.pre{padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:.88rem;min-height:44px}
+.pre.on{background:var(--lapisBg);color:#fff;border-color:transparent}
+/* esma */
+.es{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.es .no{width:30px;color:var(--mut);font-weight:700;font-size:.85rem}
+.es .ar{margin-left:auto;font-size:1.6rem;color:var(--lapis)}
+.journey{background:var(--lapisBg);color:#fff;border-radius:26px;padding:20px;position:relative;overflow:hidden;isolation:isolate}
+.journey .ar{font-size:3rem;line-height:1.2}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:12px}.dots i{width:7px;height:7px;border-radius:2px;background:#ffffff30}.dots i.on{background:#ff9a85}.dots i.td{background:#fff}
+/* sheet */
+.sheet{position:fixed;inset:0;background:#0007;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.x{float:right;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:1.2rem}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+nav div{max-width:536px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:0 10px 30px -12px #0004;pointer-events:auto}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:18px;font-size:.7rem;font-weight:700;color:var(--mut);text-decoration:none;min-height:44px}
+nav a svg{width:22px;height:22px}
+nav a.on{color:var(--lapis);background:var(--soft)}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px}
+.seg button{flex:1;min-height:40px;border-radius:11px;font-weight:700;font-size:.85rem}
+.seg button.on{background:var(--card);color:var(--lapis);box-shadow:0 1px 4px #0002}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border:0}
+.compass{width:240px;height:240px;margin:10px auto;position:relative}
+.compass svg{width:100%;height:100%}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;font-size:.9rem;z-index:60;display:none}
+.badge{display:flex;flex-direction:column;align-items:center;gap:4px;width:80px;font-size:.75rem;font-weight:700;text-align:center;color:var(--mut)}
+.badge i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-style:normal;font-size:.95rem;color:var(--mut)}
+.badge.on{color:var(--ink)}.badge.on i{background:var(--gold);color:#fff}
+.amel{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.amel:last-child{border:0}
+.amel .ck{width:34px;height:34px}
+.mini{font-size:.8rem;color:var(--mut)}
+.sure p.ar{font-size:1.7rem;line-height:2;margin:6px 0 2px;text-align:right}
+</style>
+</head>
+<body>
+<div class="app">
+<!-- BUGÜN -->
+<section class="view" id="v-bugun">
+ <div class="top"><div><div class="sub" id="hdate"></div><h1 id="greet">Hayırlı günler</h1></div>
+  <button class="chip" id="cityChip" data-go="konum"></button></div>
+ <div class="hero" id="hero"><svg class="pat" aria-hidden="true"><use href="#star"/></svg><div class="glow"></div>
+  <div class="row sp"><small id="nextLbl">Sıradaki vakit</small><small id="nextAt"></small></div>
+  <div class="cd" id="cd">--:--:--</div>
+  <div class="bar"><i id="cdBar"></i></div>
+  <div class="vk" id="vk"></div>
+ </div>
+ <div class="card" id="threeMonths" hidden></div>
+ <div class="card">
+  <div class="row sp" style="margin-bottom:12px"><h3>Bugünün halkaları</h3><span class="chip" id="streakChip"></span></div>
+  <div class="rings" id="rings"></div>
+ </div>
+ <div class="tiles" id="tiles"></div>
+ <div class="sec"><h2>Günün sözü</h2><button class="chip" id="nextQuote">Sonraki</button></div>
+ <div class="quote" id="quote"></div>
+ <div class="sec"><h2>Yaklaşan günler</h2></div>
+ <div class="hs" id="days"></div>
+ <div class="sec"><h2>Yol işaretleri</h2><span class="mini" id="goodDays"></span></div>
+ <div class="card"><p class="mini" style="margin:0 0 12px">Namaz, zikir, niyet ya da amel listesinden birini yaptığın her gün verimli sayılır. Seri bozulsa da toplam gün kaybolmaz.</p><div class="hs" id="badges"></div></div>
+</section>
+
+<!-- NAMAZ -->
+<section class="view" id="v-namaz">
+ <div class="top"><div><h1>Namaz</h1><div class="sub" id="ndate"></div></div><button class="chip" data-go="konum" id="cityChip2"></button></div>
+ <div class="row sp" style="margin:0 4px 8px"><h3>Bugünün vakitleri</h3><span class="mini" id="kilindi"></span></div>
+ <div class="card" style="padding:6px" id="plist"></div>
+ <p class="mini" style="margin:-4px 6px 14px">Hesaplama: Diyanet yöntemi (imsak 18°, yatsı 17°, temkin farkları uygulanır). Birkaç dakikalık sapma olabilir.</p>
+ <div class="card"><div class="row sp"><h3>Gece ve özel vakitler</h3></div><div id="extra"></div></div>
+ <div class="card"><div class="row sp" style="margin-bottom:10px"><h3>Son 7 gün</h3><span class="mini">turkuaz: kılındı · mercan: kazaya kaldı</span></div><div class="week" id="week"></div></div>
+ <div class="card"><div class="row sp" style="margin-bottom:6px"><h3>Kaza takibi</h3><span class="chip" id="kzTotal"></span></div>
+  <p class="mini" style="margin:0 0 12px">Uygulamayı açtığın bir günde işaretlenmeyen vakitler ertesi gün buraya eklenir. Açmadığın günler için kaza yazılmaz. Kıldıkça eksilt.</p>
+  <div class="kz-g" id="kz"></div></div>
+ <div class="card"><div class="row sp"><h3>Kıble pusulası</h3><span class="chip" id="qDeg"></span></div>
+  <div class="compass"><svg viewBox="0 0 240 240" id="cmp"></svg></div>
+  <p class="mini" style="text-align:center;margin:0 0 10px" id="qInfo"></p>
+  <label class="mini" for="heading">Telefonun baktığı yönü pusulana göre ayarla</label>
+  <input type="range" id="heading" min="0" max="359" value="0" style="width:100%;min-height:44px;accent-color:var(--tq)">
+  <button class="btn" id="sensor" style="width:100%;margin-top:6px">Cihaz pusulasını kullan</button>
+ </div>
+</section>
+
+<!-- ZİKİR -->
+<section class="view" id="v-zikir">
+ <div class="top"><div><h1>Zikir</h1><div class="sub" id="zsub"></div></div><span class="chip" id="ztoday"></span></div>
+ <div class="hs" id="presets" style="margin-bottom:6px"></div>
+ <button class="tap" id="tap" aria-label="Zikir say"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#ffffff22" stroke-width="3"/><circle id="zRing" cx="50" cy="50" r="47" fill="none" stroke="#ff9a85" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
+  <div><div class="ar" id="zAr"></div><div class="n" id="zN">0</div><div style="opacity:.8;font-weight:700" id="zT"></div></div></button>
+ <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap">
+  <button class="btn" id="zUndo">Geri al</button><button class="btn" id="zReset">Sıfırla</button><button class="btn" id="zVib">Titreşim: açık</button>
+ </div>
+ <div class="card" style="margin-top:16px"><h3 style="margin-bottom:8px">Kendi zikrin</h3>
+  <div class="row"><input type="text" id="zName" placeholder="Örn. Hasbünallah"><input type="number" id="zTarget" placeholder="Hedef" style="max-width:110px" inputmode="numeric"></div>
+  <button class="btn p" id="zAdd" style="width:100%;margin-top:10px">Ekle ve başla</button></div>
+ <div class="card"><h3 style="margin-bottom:6px">Son 7 günün zikri</h3><div id="zHist"></div></div>
+</section>
+
+<!-- ESMALAR -->
+<section class="view" id="v-esmalar">
+ <div class="top"><div><h1>Esmalar</h1><div class="sub">Esmâü'l-Hüsnâ · Allah'ın 99 güzel ismi</div></div></div>
+ <div class="journey" id="journey"></div>
+ <div class="tiles" style="margin-top:14px">
+  <button class="tile" data-sheet="ebced"><i><span class="ar" style="font-size:1.3rem">أبجد</span></i>Ebced</button>
+  <button class="tile" data-sheet="terkip"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></i>Terkip</button>
+  <button class="tile" id="favTile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></i>Favoriler</button>
+  <button class="tile" id="randTile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/></svg></i>Rastgele</button>
+ </div>
+ <div class="sec"><h2>99 isim</h2><span class="mini" id="esCount"></span></div>
+ <input type="text" id="esQ" placeholder="İsim, anlam ya da ebced değeri ara" aria-label="Esma ara">
+ <div class="card" style="margin-top:10px;padding:4px 12px" id="esList"></div>
+</section>
+
+<!-- DAHA -->
+<section class="view" id="v-daha">
+ <div class="top"><div><h1>Daha fazla</h1><div class="sub">Defter, sureler ve ayarlar</div></div></div>
+ <div class="card"><h3 style="margin-bottom:8px">Niyet ve şükür defteri</h3>
+  <label class="mini" for="niyet">Bugünkü niyetim</label><textarea id="niyet" placeholder="Bugün sabırla ve güler yüzle..."></textarea>
+  <label class="mini" for="sukur" style="display:block;margin-top:10px">Bugün şükrettiğim üç şey</label><textarea id="sukur" placeholder="1. Sağlığım&#10;2. Ailem&#10;3. ..."></textarea>
+  <div class="row sp" style="margin-top:10px"><span class="mini">Yazdıkların yalnız bu cihazda kalır.</span><button class="btn" data-sheet="defter">Geçmiş</button></div></div>
+ <div class="card"><div class="row sp" style="margin-bottom:6px"><h3>Günlük amel listem</h3><button class="chip" id="amelEdit">Düzenle</button></div><div id="amelList"></div></div>
+ <div class="card"><h3 style="margin-bottom:8px">Kısa sureler</h3><div class="hs" id="sureBtns"></div></div>
+ <div class="sec"><h2>Ayarlar</h2></div>
+ <div class="card">
+  <div class="set"><label for="uname">Adın</label><input type="text" id="uname" style="max-width:180px" placeholder="İsteğe bağlı"></div>
+  <div class="set"><span>Konum</span><button class="chip" data-go="konum" id="cityChip3"></button></div>
+  <div class="set"><span>Tema</span><div class="seg" id="segTheme"><button data-v="auto">Otomatik</button><button data-v="light">Açık</button><button data-v="dark">Koyu</button></div></div>
+  <div class="set"><span>Yazı boyutu</span><div class="seg" id="segFs"><button data-v="0">Normal</button><button data-v="1">Büyük</button><button data-v="2">Çok büyük</button></div></div>
+  <div class="set"><span>Hicrî tarih düzeltme</span><div class="seg" id="segHij"><button data-v="-1">−1</button><button data-v="0">0</button><button data-v="1">+1</button></div></div>
+  <div class="set"><span>Yedek</span><div class="row"><button class="btn" id="bkCopy">Kopyala</button><button class="btn" data-sheet="restore">Geri yükle</button></div></div>
+ </div>
+ <p class="mini" style="text-align:center">Sükûn · hesap yok, reklam yok, bütün araçlar ücretsiz.</p>
+</section>
+</div>
+
+<nav><div id="nav">
+ <a href="#bugun" data-v="bugun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Bugün</a>
+ <a href="#namaz" data-v="namaz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Namaz</a>
+ <a href="#zikir" data-v="zikir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="1.8"/><circle cx="17.5" cy="7" r="1.8"/><circle cx="19" cy="13" r="1.8"/><circle cx="6.5" cy="7" r="1.8"/><circle cx="5" cy="13" r="1.8"/><path d="M12 15v5M10 22h4"/></svg>Zikir</a>
+ <a href="#esmalar" data-v="esmalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>Esmalar</a>
+ <a href="#daha" data-v="daha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Daha</a>
+</div></nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<pattern id="stp" width="48" height="48" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1"><path d="M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><rect x="14" y="14" width="20" height="20" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="4"/></g></pattern>
+<symbol id="star" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="url(#stp)"/></symbol>
+</defs></svg>
+
+<script>
+const ESMA=[
+["الله","Allah","Her şeyin yaratıcısı, eşi ve benzeri olmayan tek ilah"],
+["الرحمن","er-Rahmân","Dünyada bütün varlıklara merhamet eden"],
+["الرحيم","er-Rahîm","Âhirette müminlere sonsuz merhamet eden"],
+["الملك","el-Melik","Mülkün ve kâinatın gerçek sahibi"],
+["القدوس","el-Kuddûs","Her türlü eksiklikten uzak, tertemiz"],
+["السلام","es-Selâm","Esenlik veren, kullarını selamete çıkaran"],
+["المؤمن","el-Mü'min","Güven veren, gönüllere iman ışığı koyan"],
+["المهيمن","el-Müheymin","Her şeyi gözetip koruyan"],
+["العزيز","el-Azîz","İzzet sahibi, mağlup edilemeyen"],
+["الجبار","el-Cebbâr","Dilediğini yaptırmaya gücü yeten, kırıkları onaran"],
+["المتكبر","el-Mütekebbir","Büyüklükte eşi olmayan"],
+["الخالق","el-Hâlık","Yoktan var eden"],
+["البارئ","el-Bâri'","Her şeyi uyum ve düzen içinde yaratan"],
+["المصور","el-Musavvir","Her varlığa ayrı bir şekil veren"],
+["الغفار","el-Gaffâr","Günahları çokça örten ve bağışlayan"],
+["القهار","el-Kahhâr","Her şeye galip gelen"],
+["الوهاب","el-Vehhâb","Karşılıksız bol bol veren"],
+["الرزاق","er-Rezzâk","Bütün yaratılmışların rızkını veren"],
+["الفتاح","el-Fettâh","Hayır kapılarını açan"],
+["العليم","el-Alîm","Her şeyi en ince ayrıntısıyla bilen"],
+["القابض","el-Kâbıd","Dilediğine darlık veren"],
+["الباسط","el-Bâsıt","Dilediğine bolluk ve ferahlık veren"],
+["الخافض","el-Hâfıd","Dilediğini alçaltan"],
+["الرافع","er-Râfi'","Dilediğini yükselten"],
+["المعز","el-Muız","Dilediğine izzet veren"],
+["المذل","el-Müzill","Dilediğini zillete düşüren"],
+["السميع","es-Semî'","Her şeyi işiten"],
+["البصير","el-Basîr","Her şeyi gören"],
+["الحكم","el-Hakem","Mutlak hüküm veren, hakkı yerine koyan"],
+["العدل","el-Adl","Mutlak adalet sahibi"],
+["اللطيف","el-Latîf","Lütfu bol, en ince işleri bilen"],
+["الخبير","el-Habîr","Her şeyin iç yüzünden haberdar olan"],
+["الحليم","el-Halîm","Cezada acele etmeyen, yumuşak davranan"],
+["العظيم","el-Azîm","Büyüklüğü akla sığmayan"],
+["الغفور","el-Gafûr","Affı ve bağışlaması bol olan"],
+["الشكور","eş-Şekûr","Az amele çok karşılık veren"],
+["العلي","el-Aliyy","Yüceler yücesi"],
+["الكبير","el-Kebîr","Büyüklükte benzeri olmayan"],
+["الحفيظ","el-Hafîz","Her şeyi koruyan ve gözeten"],
+["المقيت","el-Mukît","Her varlığın gıdasını veren"],
+["الحسيب","el-Hasîb","Hesaba çeken, kullarına yeten"],
+["الجليل","el-Celîl","Celal ve azamet sahibi"],
+["الكريم","el-Kerîm","Cömertliği sonsuz olan"],
+["الرقيب","er-Rakîb","Her an gözetleyen"],
+["المجيب","el-Mücîb","Duaları kabul eden"],
+["الواسع","el-Vâsi'","İlmi ve rahmeti her şeyi kuşatan"],
+["الحكيم","el-Hakîm","Her işi hikmetli olan"],
+["الودود","el-Vedûd","Kullarını seven ve sevilmeye layık olan"],
+["المجيد","el-Mecîd","Şanı yüce, şerefi büyük olan"],
+["الباعث","el-Bâis","Ölüleri dirilten"],
+["الشهيد","eş-Şehîd","Her yerde ve her zaman hazır ve nazır olan"],
+["الحق","el-Hakk","Varlığı hiç değişmeden duran, gerçek"],
+["الوكيل","el-Vekîl","Kendisine tevekkül edenin işini en iyi yapan"],
+["القوي","el-Kaviyy","Kudreti en üstün olan"],
+["المتين","el-Metîn","Kuvvet ve kudret kaynağı, sarsılmaz"],
+["الولي","el-Veliyy","Müminlerin dostu ve yardımcısı"],
+["الحميد","el-Hamîd","Övülmeye layık olan"],
+["المحصي","el-Muhsî","Her şeyin sayısını bilen"],
+["المبدئ","el-Mübdi'","Maddesiz ve örneksiz ilk kez yaratan"],
+["المعيد","el-Muîd","Yok ettiğini yeniden yaratan"],
+["المحيي","el-Muhyî","Hayat veren, dirilten"],
+["المميت","el-Mümît","Ölümü yaratan"],
+["الحي","el-Hayy","Ezelî ve ebedî hayat sahibi"],
+["القيوم","el-Kayyûm","Her şeyi ayakta tutan"],
+["الواجد","el-Vâcid","Dilediğini dilediği anda bulan"],
+["الماجد","el-Mâcid","Kadri ve şanı büyük, keremi bol"],
+["الواحد","el-Vâhid","Tek olan"],
+["الصمد","es-Samed","Hiçbir şeye muhtaç olmayan, her şey O'na muhtaç"],
+["القادر","el-Kâdir","Dilediğini dilediği gibi yapmaya gücü yeten"],
+["المقتدر","el-Muktedir","Her şeyi kudretiyle düzenleyen"],
+["المقدم","el-Mukaddim","Dilediğini öne alan"],
+["المؤخر","el-Muahhir","Dilediğini geriye bırakan"],
+["الأول","el-Evvel","Varlığının başlangıcı olmayan"],
+["الآخر","el-Âhir","Varlığının sonu olmayan"],
+["الظاهر","ez-Zâhir","Varlığı eserleriyle apaçık olan"],
+["الباطن","el-Bâtın","Zatının hakikati akılla kavranamayan"],
+["الوالي","el-Vâlî","Bütün kâinatı idare eden"],
+["المتعالي","el-Müteâlî","Yaratılmışlara benzemekten yüce olan"],
+["البر","el-Berr","İyiliği ve ihsanı bol olan"],
+["التواب","et-Tevvâb","Tövbeleri kabul eden"],
+["المنتقم","el-Müntekım","Zalimlere hak ettiği cezayı veren"],
+["العفو","el-Afüvv","Affı çok olan"],
+["الرؤوف","er-Raûf","Çok şefkatli olan"],
+["مالك الملك","Mâlikü'l-Mülk","Mülkün ebedî sahibi"],
+["ذو الجلال والإكرام","Zü'l-Celâli ve'l-İkrâm","Celal, azamet ve ikram sahibi"],
+["المقسط","el-Muksit","Her işi denk ve adaletle yapan"],
+["الجامع","el-Câmi'","İstediğini istediği zaman bir araya getiren"],
+["الغني","el-Ganiyy","Çok zengin, hiçbir şeye muhtaç olmayan"],
+["المغني","el-Muğnî","Dilediğini zengin eden"],
+["المانع","el-Mâni'","Dilemediği şeye engel olan"],
+["الضار","ed-Dârr","Zarar verecek şeyleri yaratan"],
+["النافع","en-Nâfi'","Fayda verecek şeyleri yaratan"],
+["النور","en-Nûr","Âlemleri nurlandıran"],
+["الهادي","el-Hâdî","Hidayet veren, doğru yolu gösteren"],
+["البديع","el-Bedî'","Eşsiz ve benzersiz yaratan"],
+["الباقي","el-Bâkî","Varlığının sonu olmayan, ebedî"],
+["الوارث","el-Vâris","Her şeyin asıl sahibi olarak kalan"],
+["الرشيد","er-Reşîd","Her şeyi yerli yerince yapan, doğru yola ileten"],
+["الصبور","es-Sabûr","Çok sabırlı olan"]];
+
+const SOZ=[
+["Ameller niyetlere göredir.","Buhârî, Bed'ü'l-vahy 1"],
+["Bilesiniz ki kalpler ancak Allah'ı anmakla huzur bulur.","Ra'd 13:28"],
+["Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.","Buhârî, İlim 11"],
+["Şüphesiz güçlükle beraber bir kolaylık vardır.","İnşirâh 94:6"],
+["Allah'a en sevimli gelen amel, az da olsa devamlı olanıdır.","Buhârî, Rikâk 18"],
+["Beni anın ki ben de sizi anayım.","Bakara 2:152"],
+["Sizin en hayırlınız Kur'an'ı öğrenen ve öğretendir.","Buhârî, Fezâilü'l-Kur'ân 21"],
+["Sabır ve namazla Allah'tan yardım dileyin.","Bakara 2:45"],
+["Müslüman, elinden ve dilinden insanların emin olduğu kimsedir.","Buhârî, Îmân 4"],
+["Allah kimseye gücünün yetmediği bir yük yüklemez.","Bakara 2:286"],
+["Kardeşine gülümsemen sadakadır.","Tirmizî, Birr 36"],
+["Bana dua edin, size icabet edeyim.","Mü'min 40:60"]];
+
+const SURE=[
+{n:"Fâtiha",a:["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ","اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَم۪ينَۙ","اَلرَّحْمٰنِ الرَّح۪يمِۙ","مَالِكِ يَوْمِ الدّ۪ينِۜ","اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَع۪ينُۜ","اِهْدِنَا الصِّرَاطَ الْمُسْتَق۪يمَۙ","صِرَاطَ الَّذ۪ينَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّٓالّ۪ينَ"],
+o:["Bismillâhirrahmânirrahîm.","Elhamdü lillâhi rabbil'âlemîn.","Errahmânirrahîm.","Mâliki yevmiddîn.","İyyâke na'büdü ve iyyâke neste'în.","İhdinessırâtal müstakîm.","Sırâtallezîne en'amte aleyhim ğayrilmağdûbi aleyhim ve leddâllîn."],
+m:"Rahmân ve Rahîm olan Allah'ın adıyla. Hamd, âlemlerin Rabbi, Rahmân ve Rahîm, din gününün sahibi Allah'a mahsustur. Yalnız sana ibadet eder, yalnız senden yardım dileriz. Bizi doğru yola ilet; nimet verdiklerinin yoluna, gazaba uğrayanların ve sapanların yoluna değil."},
+{n:"İhlâs",a:["قُلْ هُوَ اللّٰهُ اَحَدٌۚ","اَللّٰهُ الصَّمَدُۚ","لَمْ يَلِدْ وَلَمْ يُولَدْۙ","وَلَمْ يَكُنْ لَهُ كُفُواً اَحَدٌ"],
+o:["Kul hüvallâhü ehad.","Allâhüssamed.","Lem yelid ve lem yûled.","Ve lem yekün lehû küfüven ehad."],
+m:"De ki: O, Allah'tır, tektir. Allah sameddir; her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir. O doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir."},
+{n:"Felak",a:["قُلْ اَعُوذُ بِرَبِّ الْفَلَقِۙ","مِنْ شَرِّ مَا خَلَقَۙ","وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ","وَمِنْ شَرِّ النَّفّٰثَاتِ فِي الْعُقَدِۙ","وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ"],
+o:["Kul eûzü birabbil felak.","Min şerri mâ halak.","Ve min şerri ğâsikın izâ vekab.","Ve min şerrinneffâsâti fil'ukad.","Ve min şerri hâsidin izâ hased."],
+m:"De ki: Yarattığı şeylerin şerrinden, karanlığı çöktüğünde gecenin şerrinden, düğümlere üfleyenlerin şerrinden ve haset ettiğinde hasetçinin şerrinden sabahın Rabbine sığınırım."},
+{n:"Nâs",a:["قُلْ اَعُوذُ بِرَبِّ النَّاسِۙ","مَلِكِ النَّاسِۙ","اِلٰهِ النَّاسِۙ","مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِۙ","اَلَّذ۪ي يُوَسْوِسُ ف۪ي صُدُورِ النَّاسِۙ","مِنَ الْجِنَّةِ وَالنَّاسِ"],
+o:["Kul eûzü birabbinnâs.","Melikinnâs.","İlâhinnâs.","Min şerril vesvâsil hannâs.","Ellezî yüvesvisü fî sudûrinnâs.","Minel cinneti vennâs."],
+m:"De ki: İnsanların Rabbine, insanların Melik'ine, insanların İlahına; insanların göğüslerine vesvese veren, cinlerden ve insanlardan olan sinsi vesvesecinin şerrinden sığınırım."},
+{n:"Kevser",a:["اِنَّٓا اَعْطَيْنَاكَ الْكَوْثَرَۜ","فَصَلِّ لِرَبِّكَ وَانْحَرْۜ","اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ"],
+o:["İnnâ a'taynâkel kevser.","Fesalli lirabbike venhar.","İnne şânieke hüvel ebter."],
+m:"Şüphesiz biz sana Kevser'i verdik. Öyleyse Rabbin için namaz kıl ve kurban kes. Asıl soyu kesik olan, sana kin besleyendir."},
+{n:"Asr",a:["وَالْعَصْرِۙ","اِنَّ الْاِنْسَانَ لَف۪ي خُسْرٍۙ","اِلَّا الَّذ۪ينَ اٰمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"],
+o:["Vel'asr.","İnnel insâne lefî husr.","İllellezîne âmenû ve amilüssâlihâti ve tevâsav bilhakkı ve tevâsav bissabr."],
+m:"Asra yemin olsun ki insan gerçekten ziyandadır. Ancak iman edip salih amel işleyenler, birbirlerine hakkı ve sabrı tavsiye edenler bunun dışındadır."}];
+
+const GUNLER=[
+["2027-01-04","Miraç Kandili",1],["2027-01-22","Berat Kandili",1],["2027-02-08","Ramazan başlangıcı",0],
+["2027-03-05","Kadir Gecesi",1],["2027-03-08","Ramazan Bayramı arefesi",0],["2027-03-09","Ramazan Bayramı",0],
+["2027-05-15","Kurban Bayramı arefesi",0],["2027-05-16","Kurban Bayramı",0],["2027-06-06","Hicrî yılbaşı (1449)",0],
+["2027-06-15","Aşure Günü",0],["2027-08-13","Mevlid Kandili",1],["2027-11-29","Üç ayların başlangıcı",0],
+["2027-12-02","Regaib Kandili",1],["2027-12-24","Miraç Kandili",1]];
+
+const SEHIR=[
+["İstanbul",41.0082,28.9784,"Europe/Istanbul"],["Ankara",39.9334,32.8597,"Europe/Istanbul"],["İzmir",38.4237,27.1428,"Europe/Istanbul"],
+["Bursa",40.1885,29.061,"Europe/Istanbul"],["Antalya",36.8969,30.7133,"Europe/Istanbul"],["Konya",37.8746,32.4932,"Europe/Istanbul"],
+["Adana",37.0,35.3213,"Europe/Istanbul"],["Gaziantep",37.0662,37.3833,"Europe/Istanbul"],["Kayseri",38.7312,35.4787,"Europe/Istanbul"],
+["Samsun",41.2867,36.33,"Europe/Istanbul"],["Trabzon",41.0027,39.7168,"Europe/Istanbul"],["Erzurum",39.9043,41.2679,"Europe/Istanbul"],
+["Diyarbakır",37.9144,40.2306,"Europe/Istanbul"],["Şanlıurfa",37.1591,38.7969,"Europe/Istanbul"],["Van",38.5012,43.373,"Europe/Istanbul"],
+["Eskişehir",39.7767,30.5206,"Europe/Istanbul"],["Sakarya",40.7569,30.3781,"Europe/Istanbul"],["Kocaeli",40.7654,29.9408,"Europe/Istanbul"],
+["Malatya",38.3552,38.3095,"Europe/Istanbul"],["Denizli",37.7765,29.0864,"Europe/Istanbul"],["Mersin",36.8121,34.6415,"Europe/Istanbul"],
+["Sivas",39.7477,37.0179,"Europe/Istanbul"],["Bakü",40.4093,49.8671,"Asia/Baku"],["Berlin",52.52,13.405,"Europe/Berlin"],
+["Köln",50.9375,6.9603,"Europe/Berlin"],["Amsterdam",52.3676,4.9041,"Europe/Amsterdam"],["Brüksel",50.8503,4.3517,"Europe/Brussels"],
+["Viyana",48.2082,16.3738,"Europe/Vienna"],["Paris",48.8566,2.3522,"Europe/Paris"],["Londra",51.5072,-0.1276,"Europe/London"],
+["Saraybosna",43.8563,18.4131,"Europe/Sarajevo"],["Üsküp",41.9981,21.4254,"Europe/Skopje"],["Lefkoşa",35.1856,33.3823,"Asia/Nicosia"],
+["Mekke",21.4225,39.8262,"Asia/Riyadh"],["Medine",24.4672,39.6024,"Asia/Riyadh"],["New York",40.7128,-74.006,"America/New_York"]];
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='sukun.v1';
+const DEF={name:'',city:0,custom:null,theme:'auto',fs:'0',hij:0,days:{},kaza:[0,0,0,0,0,0],kzDone:[],zk:{sel:0,n:0,custom:[],vib:true},es:{start:null,marked:[]},favs:[],amel:["Sabah tesbihatı","Bir sayfa Kur'an","Bir sadaka ya da iyilik","Akşam istiğfarı (100)","Salavat (100)"],q:0};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=structuredClone(DEF)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)};
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- location / time ---------- */
+const devTz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Istanbul';
+const loc=()=>S.custom||{n:SEHIR[S.city][0],lat:SEHIR[S.city][1],lng:SEHIR[S.city][2],tz:SEHIR[S.city][3]};
+function partsIn(tz,d=new Date()){const p={};new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);return p}
+const ymd=(tz,d)=>{const p=partsIn(tz,d);return p.year+'-'+p.month+'-'+p.day};
+const fmtT=(d,tz)=>new Intl.DateTimeFormat('tr-TR',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,d+n));return t.toISOString().slice(0,10)};
+const diffDays=(a,b)=>{const f=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((f(b)-f(a))/864e5)};
+
+function solar(y,m,d,lat,lng){
+ const r=Math.PI/180,g=180/Math.PI;
+ let Y=y,M=m;if(M<=2){Y--;M+=12}const A=Math.floor(Y/100),B=2-A+Math.floor(A/4);
+ const J=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+d+B-1524.5-lng/360;
+ const sun=t=>{const D=J+t/24-2451545,ga=(357.529+.98560028*D)%360,q=(280.459+.98564736*D)%360,L=(q+1.915*Math.sin(ga*r)+.02*Math.sin(2*ga*r))%360,e=23.439-.00000036*D;
+  const RA=Math.atan2(Math.cos(e*r)*Math.sin(L*r),Math.cos(L*r))*g/15;let eq=q/15-((RA%24+24)%24);eq=((eq+12)%24+24)%24-12;return{dec:Math.asin(Math.sin(e*r)*Math.sin(L*r))*g,eq}};
+ const noon=t=>12-sun(t).eq;
+ const ha=(a,t)=>{const s=sun(t);const v=(-Math.sin(a*r)-Math.sin(s.dec*r)*Math.sin(lat*r))/(Math.cos(s.dec*r)*Math.cos(lat*r));return Math.acos(Math.max(-1,Math.min(1,v)))*g/15};
+ const asr=t=>{const s=sun(t);return noon(t)+ha(-Math.atan(1/(1+Math.tan(Math.abs(lat-s.dec)*r)))*g,t)};
+ const N=noon(12);
+ // Diyanet temkin: güneş -7, öğle +5, ikindi +4, akşam +7 dk
+ const h=[N-ha(18,5),N-ha(.833,6)-7/60,N+5/60,asr(15)+4/60,N+ha(.833,18)+7/60,N+ha(17,19)];
+ const base=Date.UTC(y,m-1,d);return h.map(x=>new Date(Math.round((base+(x-lng/15)*36e5)/6e4)*6e4));
+}
+const VN=['İmsak','Güneş','Öğle','İkindi','Akşam','Yatsı'];
+const PN=['Sabah','Öğle','İkindi','Akşam','Yatsı'];const PI=[0,2,3,4,5];
+const RK=['2 sünnet · 2 farz','4 sünnet · 4 farz · 2 sünnet','4 sünnet · 4 farz','3 farz · 2 sünnet','4 sünnet · 4 farz · 2 sünnet · 3 vitir'];
+const SOZV=['Gün ağarmadan, niyetin en berrak olduğu vakit.','Güneş doğdu; sabah namazının vakti çıktı.','Günün ortasında bir duruş, bir nefes.','Gün eğiliyor; acele etmeden bir mola ver.','Günü teslim etme vakti.','Günün son kapısı; şükürle kapanır.'];
+function dayTimes(dateStr){const L=loc(),[y,m,d]=dateStr.split('-').map(Number);return solar(y,m,d,L.lat,L.lng)}
+
+/* ---------- hijri ---------- */
+function hijri(dateStr){const [y,m,d]=dateStr.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d+(+S.hij),12));
+ const p={};new Intl.DateTimeFormat('tr-TR-u-ca-islamic-umalqura',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).formatToParts(dt).forEach(x=>p[x.type]=x.value);
+ const mn=+new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{timeZone:'UTC',month:'numeric'}).format(dt);
+ return{d:+p.day,m:p.month,y:(p.year||'').replace(/\D/g,''),mn}}
+
+/* ---------- day state ---------- */
+const L0=()=>loc().tz;
+let today=ymd(L0());
+const D=s=>S.days[s]||(S.days[s]={p:[0,0,0,0,0],z:0,niyet:'',sukur:'',amel:{}});
+function processKaza(){ // past opened days with unmarked prayers -> kaza
+ Object.keys(S.days).sort().forEach(k=>{if(k<today&&!S.kzDone.includes(k)){const d=S.days[k];d.p.forEach((v,i)=>{if(!v)S.kaza[i]++});S.kzDone.push(k)}});
+ S.kzDone=S.kzDone.filter(k=>diffDays(k,today)<400);
+}
+D(today);processKaza();save();
+const productive=k=>{const d=S.days[k];return!!d&&(d.p.some(Boolean)||d.z>0||(d.niyet||'').trim().length>2||Object.values(d.amel||{}).some(Boolean))};
+function streak(){let n=0,k=today;if(!productive(k))k=addDays(k,-1);while(productive(k)){n++;k=addDays(k,-1)}return n}
+
+/* ---------- theme ---------- */
+function applyPrefs(){const r=document.documentElement;if(S.theme==='auto')r.removeAttribute('data-theme');else r.dataset.theme=S.theme;r.dataset.fs=S.fs;
+ [['segTheme',S.theme],['segFs',S.fs],['segHij',String(S.hij)]].forEach(([id,v])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)))}
+
+/* ---------- ring svg ---------- */
+const ring=(f,c)=>`<svg viewBox="0 0 62 62" width="62" height="62"><circle cx="31" cy="31" r="26" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="31" cy="31" r="26" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(100,f*100)} 100"/></svg>`;
+
+/* ---------- BUGÜN ---------- */
+const trDate=(s,o)=>{const [y,m,d]=s.split('-').map(Number);return new Intl.DateTimeFormat('tr-TR',Object.assign({timeZone:'UTC'},o)).format(new Date(Date.UTC(y,m-1,d)))};
+function renderToday(){
+ const h=hijri(today),L=loc();
+ $('hdate').textContent=trDate(today,{weekday:'long',day:'numeric',month:'long'})+' · '+h.d+' '+h.m+' '+h.y;
+ const hr=+partsIn(L.tz).hour,g=hr<5?'Hayırlı geceler':hr<11?'Hayırlı sabahlar':hr<17?'Hayırlı günler':hr<21?'Hayırlı akşamlar':'Hayırlı geceler';
+ $('greet').textContent=g+(S.name?', '+S.name:'');
+ ['cityChip','cityChip2','cityChip3'].forEach(i=>$(i).textContent='⌖ '+L.n);
+ const d=D(today),pc=d.p.filter(Boolean).length,zt=S.zk.n?0:0;
+ const amelN=S.amel.length,amelD=S.amel.filter(a=>d.amel[a]).length;
+ const R=[[pc/5,pc+'/5','Namaz','var(--tq)'],[Math.min(1,d.z/99),d.z,'Zikir','var(--coral)'],[(d.niyet||'').trim()?1:0,'—','Niyet','var(--lapis)'],[amelN?amelD/amelN:0,amelD+'/'+amelN,'Amel','var(--gold)']];
+ $('rings').innerHTML=R.map(([f,t,l,c],i)=>`<button data-ring="${i}"><div class="ring">${ring(f,c)}<b>${i==2&&f?'<span style="width:22px;color:var(--lapis)">'+CK+'</span>':t}</b></div><span>${l}</span></button>`).join('');
+ const st=streak();$('streakChip').textContent=st?st+' günlük seri':'Seriye bugün başla';
+ // three months card
+ const tm=$('threeMonths');
+ if([7,8,9].includes(h.mn)){tm.hidden=false;const nm={7:'Recep',8:'Şaban',9:'Ramazan'}[h.mn];
+  const ram=GUNLER.find(x=>x[1]==='Ramazan başlangıcı'),dl=diffDays(today,ram[0]);
+  tm.innerHTML=`<div class="row sp"><div><div class="mini">Üç aylar</div><h3>${nm} ayının ${h.d}. günü</h3><div class="mini">${dl>0?'Ramazan\'a '+dl+' gün kaldı':'Ramazan-ı Şerif\'in bereketli günleri'}</div></div><button class="btn" data-go="daha">Amellerim</button></div>`}else tm.hidden=true;
+ // tiles
+ const T=[['kible','Kıble','<path d="M12 2l3 9-3 11-3-11z"/><circle cx="12" cy="12" r="10"/>'],['sure','Sureler','<path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2"/>'],['ebced','Ebced','<path d="M4 7h16M4 12h10M4 17h7"/>'],['kaza','Kaza','<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>']];
+ $('tiles').innerHTML=T.map(([k,l,p])=>`<button class="tile" data-tile="${k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${p}</svg></i>${l}</button>`).join('');
+ // quote
+ const q=SOZ[(diffDays('2026-01-01',today)+S.q)%SOZ.length];
+ $('quote').innerHTML=`<p>“${esc(q[0])}”</p><span class="mini">${esc(q[1])} · meâlen</span>`;
+ // days
+ const up=GUNLER.filter(x=>x[0]>=today).slice(0,8);
+ $('days').innerHTML=up.map(([dt,n,k])=>{const dd=diffDays(today,dt);return`<div class="day ${k?'k':''}"><b>${dd||'Bugün'}</b>${dd?' <span class="mini">gün</span>':''}<div style="font-weight:800;margin-top:4px">${n}</div><div class="mini">${trDate(dt,{day:'numeric',month:'long',weekday:'short'})}${k?' · gecesi':''}</div></div>`}).join('');
+ // badges
+ const total=Object.keys(S.days).filter(productive).length;
+ $('goodDays').textContent=total+' verimli gün';
+ const B=[[7,'Tohum'],[30,'Filiz'],[60,'Fidan'],[99,'Esma'],[180,'Çınar'],[365,'Bahçe']];
+ $('badges').innerHTML=B.map(([n,l])=>`<div class="badge ${total>=n?'on':''}"><i>${n}</i>${l}<span class="mini">${total>=n?'açıldı':Math.max(0,n-total)+' gün'}</span></div>`).join('');
+ renderHero();
+}
+let heroCache={};
+function renderHero(){
+ const L=loc(),now=new Date();
+ const nd=ymd(L.tz,now);if(nd!==today){today=nd;D(today);processKaza();save();renderAll();return}
+ const t=dayTimes(today);let i=t.findIndex(x=>x>now),next,prev,label;
+ if(i===-1){next=dayTimes(addDays(today,1))[0];prev=t[5];label='İmsak'}else{next=t[i];prev=i?t[i-1]:dayTimes(addDays(today,-1))[5];label=VN[i]}
+ const ms=next-now,hh=Math.floor(ms/36e5),mm=Math.floor(ms%36e5/6e4),ss=Math.floor(ms%6e4/1e3);
+ $('cd').textContent=[hh,mm,ss].map(v=>String(v).padStart(2,'0')).join(':');
+ $('nextLbl').textContent=label+' vaktine';$('nextAt').textContent=fmtT(next,L.tz)+' · '+L.n;
+ $('cdBar').style.width=Math.max(2,100*(now-prev)/(next-prev))+'%';
+ const cur=i===-1?5:i-1;
+ const key=today+cur;if(heroCache.k!==key){heroCache.k=key;
+  $('vk').innerHTML=t.map((x,j)=>`<div class="${j===cur?'now':x<now?'gone':''}">${VN[j]}<b>${fmtT(x,L.tz)}</b></div>`).join('');
+  if($('v-namaz').classList.contains('on'))renderNamaz()}
+}
+
+/* ---------- NAMAZ ---------- */
+function renderNamaz(){
+ const L=loc(),t=dayTimes(today),now=new Date(),d=D(today),h=hijri(today);
+ $('ndate').textContent=trDate(today,{day:'numeric',month:'long',year:'numeric',weekday:'long'})+' · '+h.d+' '+h.m+' '+h.y;
+ let cur=t.findIndex(x=>x>now)-1;if(cur<-1)cur=5;
+ const rows=[0,1,2,3,4,5].map(j=>{const pi=PI.indexOf(j);const isNow=j===cur;
+  if(j===1)return`<div class="pl ${isNow?'now':''}"><span style="width:40px;text-align:center" class="mini">☼</span><div><b>Güneş</b><div class="sub">Sabah namazının çıkış vakti</div></div><span class="t">${fmtT(t[1],L.tz)}</span></div>`;
+  return`<div class="pl ${isNow?'now':''}"><button class="ck ${d.p[pi]?'on':''}" data-p="${pi}" aria-label="${PN[pi]} kılındı">${CK}</button><div><b>${PN[pi]}</b>${isNow?' <span class="chip" style="padding:2px 8px;background:#ff9a85;color:#16365f">şimdi</span>':''}<div class="sub">${RK[pi]}</div></div><span class="t">${fmtT(t[j],L.tz)}</span></div>`});
+ $('plist').innerHTML=rows.join('');
+ $('kilindi').textContent=d.p.filter(Boolean).length+'/5 kılındı';
+ // extras
+ const nx=dayTimes(addDays(today,1)),night=nx[0]-t[4],teh=new Date(nx[0]-night/3),half=new Date(t[4].getTime()+night/2);
+ const kusluk=new Date(t[1].getTime()+45*6e4),ker=new Date(t[4].getTime()-45*6e4);
+ const X=[['Teheccüd (gecenin son üçte biri)',teh,'Yarın imsaka kadar'],['Gece yarısı (şer\'î)',half,'Yatsı için en geç tercih edilen sınır'],['Kuşluk (duha) başlangıcı',kusluk,'Güneş doğduktan yaklaşık 45 dk sonra'],['İkindide kerahat',ker,'Akşamdan yaklaşık 45 dk önce güneş sararır']];
+ $('extra').innerHTML=X.map(([a,b,c])=>`<div class="set"><div><b style="font-size:.95rem">${a}</b><div class="mini">${c}</div></div><b style="font-variant-numeric:tabular-nums">${fmtT(b,L.tz)}</b></div>`).join('');
+ // week
+ let w='<span></span>';const ks=[...Array(7)].map((_,i)=>addDays(today,i-6));
+ w+=ks.map(k=>`<span class="mini">${trDate(k,{weekday:'narrow'})}</span>`).join('');
+ PN.forEach((n,pi)=>{w+=`<span class="mini" style="text-align:left">${n}</span>`+ks.map(k=>{const dd=S.days[k];return`<i class="${dd&&dd.p[pi]?'on':dd&&k<today?'kz':''}" title="${k} ${n}"></i>`}).join('')});
+ $('week').innerHTML=w;
+ renderKaza();renderQibla();
+}
+function renderKaza(){
+ const N=['Sabah','Öğle','İkindi','Akşam','Yatsı','Vitir'];
+ $('kz').innerHTML=N.map((n,i)=>`<div class="kz"><div class="mini" style="font-weight:700">${n}</div><div class="row"><button data-kz="${i}" data-d="-1" aria-label="${n} kazası kıldım">−</button><strong>${S.kaza[i]}</strong><button data-kz="${i}" data-d="1" aria-label="${n} kazası ekle">+</button></div></div>`).join('');
+ $('kzTotal').textContent='Toplam '+S.kaza.reduce((a,b)=>a+b,0);
+}
+/* qibla */
+const KAABA=[21.4225,39.8262];
+function qibla(){const L=loc(),r=Math.PI/180,p1=L.lat*r,p2=KAABA[0]*r,dl=(KAABA[1]-L.lng)*r;
+ const b=(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))/r+360)%360;
+ const dist=6371*2*Math.asin(Math.sqrt(Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2));return{b,dist}}
+let heading=0;
+function renderQibla(){
+ const {b,dist}=qibla(),rel=(b-heading+360)%360,ok=rel<6||rel>354;
+ const dirs=['Kuzey','Kuzeydoğu','Doğu','Güneydoğu','Güney','Güneybatı','Batı','Kuzeybatı'];
+ $('qDeg').textContent=b.toFixed(1).replace('.',',')+'° '+dirs[Math.round(b/45)%8];
+ $('qInfo').textContent=(ok?'Kıbleye dönüksün. ':rel<180?'Sağa '+Math.round(rel)+'° dön. ':'Sola '+Math.round(360-rel)+'° dön. ')+'Kâbe\'ye '+Math.round(dist).toLocaleString('tr-TR')+' km.';
+ let s=`<circle cx="120" cy="120" r="112" fill="var(--card)" stroke="${ok?'var(--gold)':'var(--line)'}" stroke-width="${ok?6:2}"/><g transform="rotate(${-heading} 120 120)">`;
+ for(let a=0;a<360;a+=15)s+=`<line x1="120" y1="${a%90?14:10}" x2="120" y2="${a%90?22:28}" stroke="var(--mut)" stroke-width="${a%90?1:2}" transform="rotate(${a} 120 120)"/>`;
+ ['K','D','G','B'].forEach((l,i)=>s+=`<text x="120" y="44" text-anchor="middle" font-weight="800" font-size="15" fill="${i?'var(--mut)':'var(--coral)'}" transform="rotate(${i*90} 120 120)">${l}</text>`);
+ s+=`<g transform="rotate(${b} 120 120)"><path d="M120 34 L131 120 L120 112 L109 120Z" fill="var(--tq)"/><rect x="111" y="22" width="18" height="16" rx="2" fill="var(--ink)"/><rect x="111" y="26" width="18" height="3" fill="var(--gold)"/></g></g><circle cx="120" cy="120" r="7" fill="var(--lapis)"/><path d="M120 2l7 12h-14z" fill="var(--ink)"/>`;
+ $('cmp').innerHTML=s;
+}
+
+/* ---------- ZİKİR ---------- */
+const PRE=[["سُبْحَانَ اللّٰه","Sübhânallah",33],["اَلْحَمْدُ لِلّٰه","Elhamdülillah",33],["اَللّٰهُ اَكْبَر","Allâhu ekber",34],["لَا اِلٰهَ اِلَّا اللّٰه","Lâ ilâhe illallah",100],["اَسْتَغْفِرُ اللّٰه","Estağfirullah",100],["اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّد","Salavât",100],["","Tesbihat (33·33·34)",100],["","Serbest",0]];
+const allPre=()=>PRE.concat(S.zk.custom.map(c=>['',c[0],c[1],c[2]]));
+let zHist=[];
+function curPre(){const a=allPre();if(S.zk.sel>=a.length)S.zk.sel=0;return a[S.zk.sel]}
+function renderZikir(){
+ const a=allPre();
+ $('presets').innerHTML=a.map((p,i)=>`<button class="pre ${i===S.zk.sel?'on':''}" data-pre="${i}">${esc(p[1])}${p[2]?' · '+p[2]:''}</button>`).join('');
+ drawZ();
+ const ks=[...Array(7)].map((_,i)=>addDays(today,i-6)),mx=Math.max(99,...ks.map(k=>S.days[k]?.z||0));
+ $('zHist').innerHTML=ks.map(k=>{const z=S.days[k]?.z||0;return`<div class="row" style="gap:10px;margin:6px 0"><span class="mini" style="width:34px">${trDate(k,{weekday:'short'})}</span><div style="flex:1;height:10px;background:var(--soft);border-radius:9px;overflow:hidden"><div style="height:100%;width:${100*z/mx}%;background:var(--coral);border-radius:9px"></div></div><span class="mini" style="width:44px;text-align:right">${z}</span></div>`}).join('');
+}
+function drawZ(){
+ const p=curPre(),n=S.zk.n,tgt=p[2];let ar=p[0],t=tgt?'/ '+tgt:'serbest';
+ if(p[1].startsWith('Tesbihat')){const st=n<33?0:n<66?1:2;ar=PRE[st][0];t=PRE[st][1]+' · '+(n<33?n:n<66?n-33:n-66)+'/'+(st<2?33:34)}
+ if(p[3])ar=p[3];
+ $('zAr').textContent=ar;$('zN').textContent=n;$('zT').textContent=t;
+ $('zRing').setAttribute('stroke-dasharray',(tgt?Math.min(100,100*n/tgt):(n%33)*100/33)+' 100');
+ $('ztoday').textContent='Bugün '+D(today).z;$('zsub').textContent=p[1];
+ $('zVib').textContent='Titreşim: '+(S.zk.vib?'açık':'kapalı');
+}
+function tapZ(){
+ const p=curPre();S.zk.n++;D(today).z++;zHist.push(1);
+ const n=S.zk.n,tgt=p[2];let buzz=15;
+ if(p[1].startsWith('Tesbihat')&&(n===33||n===66))buzz=[60,60,60];
+ if(tgt&&n===tgt){buzz=[120,80,120];toast('Hedef tamam: '+p[1]+' ✓')}
+ if(S.zk.vib)try{navigator.vibrate&&navigator.vibrate(buzz)}catch(e){}
+ save();drawZ();
+}
+
+/* ---------- ESMA ---------- */
+const EB={'ا':1,'أ':1,'إ':1,'آ':1,'ٱ':1,'ء':1,'ب':2,'ج':3,'د':4,'ه':5,'ة':5,'و':6,'ؤ':6,'ز':7,'ح':8,'ط':9,'ي':10,'ى':10,'ئ':10,'ك':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+const ebced=s=>[...s].reduce((a,c)=>a+(EB[c]||0),0);
+const esEb=i=>{if(i===82)return 286;const a=ESMA[i][0];return ebced(i&&a.startsWith('ال')?a.slice(2):a)};
+const esDay=()=>{if(!S.es.start){S.es.start=today;save()}return Math.min(99,diffDays(S.es.start,today)+1)};
+let favOnly=false;
+function renderEsma(){
+ const day=esDay(),i=day-1,e=ESMA[i],m=S.es.marked;
+ $('journey').innerHTML=`<svg class="pat" style="position:absolute;inset:0;z-index:-1;opacity:.18;width:100%;height:100%"><use href="#star"/></svg><div class="row sp"><span class="mini" style="color:#cfe0f5">99 Gün Yolu · Gün ${day}/99</span><span class="mini" style="color:#cfe0f5">${m.length} gün işaretli</span></div>
+ <div class="row sp" style="margin-top:6px"><div><h2 style="font-size:1.6rem">${e[1]}</h2><div style="opacity:.85">${e[2]}</div></div><div class="ar">${e[0]}</div></div>
+ <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn ${m.includes(day)?'':'c'}" id="esMark" style="${m.includes(day)?'background:#ffffff25;color:#fff':''}">${m.includes(day)?'Bugün işaretlendi ✓':'Bugünü işaretle'}</button><button class="btn" style="background:#ffffff20;color:#fff" data-esz="${i}">Ebcedi kadar zikret (${esEb(i)})</button></div>
+ <div class="dots">${[...Array(99)].map((_,k)=>`<i class="${m.includes(k+1)?'on':k+1===day?'td':''}"></i>`).join('')}</div>`;
+ const q=($('esQ').value||'').toLocaleLowerCase('tr').trim();
+ const list=ESMA.map((e,i)=>({e,i,eb:esEb(i)})).filter(x=>(!favOnly||S.favs.includes(x.i))&&(!q||x.e[1].toLocaleLowerCase('tr').includes(q)||x.e[2].toLocaleLowerCase('tr').includes(q)||String(x.eb)===q||x.e[0].includes(q)));
+ $('esCount').textContent=(favOnly?'Favoriler · ':'')+list.length+' sonuç';
+ $('esList').innerHTML=list.map(x=>`<button class="es" data-es="${x.i}"><span class="no">${x.i+1}</span><span><b>${x.e[1]}</b>${S.favs.includes(x.i)?' <span style="color:var(--coral)">♥</span>':''}<div class="mini">${x.e[2]}</div></span><span class="ar">${x.e[0]}</span></button>`).join('')||'<p class="mini" style="padding:12px">Sonuç yok.</p>';
+ $('favTile').classList.toggle('on',favOnly);
+}
+function esSheet(i){const e=ESMA[i],eb=esEb(i),fav=S.favs.includes(i);
+ openSheet(`<p class="mini">${i+1}. isim</p><div class="ar" style="font-size:3.4rem;text-align:center;color:var(--lapis);line-height:1.4">${e[0]}</div><h2 style="text-align:center">${e[1]}</h2><p style="text-align:center;color:var(--mut)">${e[2]}</p>
+ <div class="row" style="justify-content:center;gap:24px;margin:14px 0"><div style="text-align:center"><div class="mini">Ebced</div><b style="font-size:1.6rem">${eb}</b></div><div style="text-align:center"><div class="mini">Okunuşu</div><b style="font-size:1.1rem">Yâ ${e[1].replace(/^(el|er|es|eş|en|ed|et|ez)-/,'').replace(/^Allah$/,'Allah')}</b></div></div>
+ <div class="row" style="gap:8px"><button class="btn p" style="flex:1" data-esz="${i}">${eb} kez zikret</button><button class="btn" data-fav="${i}">${fav?'♥ Favoride':'♡ Favori'}</button></div>
+ <div class="row sp" style="margin-top:12px"><button class="btn" data-es="${(i+98)%99}">‹ Önceki</button><button class="btn" data-es="${(i+1)%99}">Sonraki ›</button></div>`)}
+function startEsmaZikir(i){const e=ESMA[i];S.zk.custom=S.zk.custom.filter(c=>c[0]!=='Yâ '+e[1]);S.zk.custom.push(['Yâ '+e[1],esEb(i),e[0]]);S.zk.sel=allPre().length-1;S.zk.n=0;save();closeSheet();location.hash='zikir'}
+
+/* ---------- DAHA ---------- */
+function renderDaha(){
+ const d=D(today);if(document.activeElement!==$('niyet'))$('niyet').value=d.niyet||'';if(document.activeElement!==$('sukur'))$('sukur').value=d.sukur||'';
+ if(document.activeElement!==$('uname'))$('uname').value=S.name;
+ $('amelList').innerHTML=S.amel.map((a,i)=>`<div class="amel"><button class="ck ${d.amel[a]?'on':''}" data-amel="${i}" aria-label="${esc(a)}">${CK}</button><span>${esc(a)}</span></div>`).join('')||'<p class="mini">Listen boş. Düzenle ile ekle.</p>';
+ $('sureBtns').innerHTML=SURE.map((s,i)=>`<button class="pre" data-sure="${i}">${s.n}</button>`).join('');
+ applyPrefs();
+}
+
+/* ---------- sheets ---------- */
+function openSheet(h){$('sheetIn').innerHTML='<button class="x" data-close aria-label="Kapat">✕</button>'+h;$('sheet').classList.add('on')}
+function closeSheet(){$('sheet').classList.remove('on')}
+const SHEETS={
+ konum:()=>`<h2>Konum</h2><p class="mini">Vakitler seçtiğin yere göre cihazında hesaplanır.</p><label class="mini" for="cSel">Şehir</label><select id="cSel">${SEHIR.map((c,i)=>`<option value="${i}" ${!S.custom&&S.city===i?'selected':''}>${c[0]}</option>`).join('')}</select>
+  <button class="btn p" id="geo" style="width:100%;margin:12px 0">Konumumu kullan</button>
+  <details><summary class="mini" style="min-height:44px;display:flex;align-items:center">Koordinat gir</summary><div class="row" style="margin-top:6px"><input type="number" id="cLat" placeholder="Enlem" step="any" value="${S.custom?S.custom.lat:''}"><input type="number" id="cLng" placeholder="Boylam" step="any" value="${S.custom?S.custom.lng:''}"></div><input type="text" id="cName" placeholder="Yer adı" style="margin-top:8px" value="${S.custom?esc(S.custom.n):''}"><button class="btn" id="cSave" style="width:100%;margin-top:8px">Kaydet</button></details>`,
+ ebced:()=>`<h2>Ebced hesabı</h2><p class="mini">Arapça bir kelime ya da isim yaz; harflerin ebced değerlerini toplar.</p><input type="text" id="ebIn" dir="rtl" class="ar" style="font-size:1.4rem" placeholder="محمد"><div id="ebOut" style="margin-top:12px"></div><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:12px">${'ا ب ج د ه و ز ح ط ي ك ل م ن س ع ف ص ق ر ش ت ث خ ذ ض ظ غ'.split(' ').map(c=>`<button class="pre ar" data-ebk="${c}" style="min-width:44px;font-size:1.2rem">${c}</button>`).join('')}<button class="pre" data-ebk="⌫">⌫</button></div>`,
+ terkip:()=>`<h2>Terkip kurucu</h2><p class="mini">Birkaç esmayı seç; ebced sayılarının toplamı kadar zikir hedefi oluşturulur.</p><div id="tkSel" class="row" style="flex-wrap:wrap;gap:6px;max-height:42vh;overflow:auto">${ESMA.map((e,i)=>`<button class="pre" data-tk="${i}">${e[1]}</button>`).join('')}</div><div class="card" style="margin-top:12px" id="tkOut"><span class="mini">Henüz seçim yok.</span></div><button class="btn p" id="tkGo" style="width:100%">Zikre başla</button>`,
+ defter:()=>{const ks=Object.keys(S.days).filter(k=>(S.days[k].niyet||'').trim()||(S.days[k].sukur||'').trim()).sort().reverse();return`<h2>Defterim</h2>${ks.map(k=>`<div class="card"><div class="mini">${trDate(k,{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</div>${S.days[k].niyet?`<p style="margin:6px 0"><b>Niyet:</b> ${esc(S.days[k].niyet)}</p>`:''}${S.days[k].sukur?`<p style="margin:6px 0;white-space:pre-line"><b>Şükür:</b> ${esc(S.days[k].sukur)}</p>`:''}</div>`).join('')||'<p class="mini">Henüz bir şey yazmadın.</p>'}`},
+ restore:()=>`<h2>Yedeği geri yükle</h2><p class="mini">Daha önce kopyaladığın yedek metnini buraya yapıştır. Mevcut verilerin yerini alır.</p><textarea id="rsIn" placeholder='{"days":...}'></textarea><button class="btn c" id="rsGo" style="width:100%;margin-top:10px">Geri yükle</button>`,
+ amel:()=>`<h2>Amel listemi düzenle</h2><p class="mini">Her satır bir madde.</p><textarea id="amIn" style="min-height:200px">${esc(S.amel.join('\n'))}</textarea><button class="btn p" id="amGo" style="width:100%;margin-top:10px">Kaydet</button>`,
+ sure:(i=0)=>{const s=SURE[i];return`<h2>${s.n} sûresi</h2><div class="row" style="flex-wrap:wrap;gap:6px;margin:10px 0">${SURE.map((x,j)=>`<button class="pre ${i===j?'on':''}" data-sure="${j}">${x.n}</button>`).join('')}</div><div class="sure">${s.a.map((a,j)=>`<p class="ar">${a}</p><p class="mini" style="margin:0 0 10px">${s.o[j]}</p>`).join('')}</div><div class="card"><b>Meâli</b><p style="margin:6px 0 0">${s.m}</p><p class="mini">Meâlen aktarılmıştır.</p></div>`}
+};
+let tk=[];
+function sheet(k,a){openSheet(SHEETS[k](a));if(k==='terkip'){tk=[]}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a,[data-close]');if(!t)return;const ds=t.dataset;
+ if(t.id==='sheet'||ds.close!==undefined){closeSheet();return}
+ if(ds.go){if(ds.go==='daha')location.hash='daha';else sheet(ds.go);return}
+ if(ds.sheet)return sheet(ds.sheet);
+ if(ds.tile){if(ds.tile==='kible'||ds.tile==='kaza'){location.hash='namaz';setTimeout(()=>$(ds.tile==='kible'?'cmp':'kz').scrollIntoView({behavior:'smooth',block:'center'}),80)}else sheet(ds.tile);return}
+ if(ds.ring){location.hash=['namaz','zikir','daha','daha'][ds.ring];return}
+ if(ds.p!==undefined){const d=D(today);d.p[ds.p]=d.p[ds.p]?0:1;save();renderNamaz();renderToday();if(d.p.every(Boolean))toast('Beş vakit tamam. Allah kabul etsin.');return}
+ if(ds.kz!==undefined){S.kaza[ds.kz]=Math.max(0,S.kaza[ds.kz]+(+ds.d));save();renderKaza();return}
+ if(ds.pre!==undefined){S.zk.sel=+ds.pre;S.zk.n=0;zHist=[];save();renderZikir();return}
+ if(ds.es!==undefined)return esSheet(+ds.es);
+ if(ds.esz!==undefined)return startEsmaZikir(+ds.esz);
+ if(ds.fav!==undefined){const i=+ds.fav;S.favs=S.favs.includes(i)?S.favs.filter(x=>x!==i):S.favs.concat(i);save();esSheet(i);renderEsma();return}
+ if(ds.amel!==undefined){const d=D(today),a=S.amel[ds.amel];d.amel[a]=!d.amel[a];save();renderDaha();renderToday();return}
+ if(ds.sure!==undefined)return sheet('sure',+ds.sure);
+ if(ds.ebk){const i=$('ebIn');i.value=ds.ebk==='⌫'?[...i.value].slice(0,-1).join(''):i.value+ds.ebk;i.dispatchEvent(new Event('input'));return}
+ if(ds.tk!==undefined){const i=+ds.tk;tk=tk.includes(i)?tk.filter(x=>x!==i):tk.concat(i);t.classList.toggle('on');const sum=tk.reduce((a,b)=>a+esEb(b),0);$('tkOut').innerHTML=tk.length?`<b>${tk.map(x=>'Yâ '+ESMA[x][1].replace(/^\w+-/,'')).join(', ')}</b><div class="mini">Toplam ebced: ${sum}</div>`:'<span class="mini">Henüz seçim yok.</span>';return}
+ if(ds.v&&t.closest('.seg')){const seg=t.closest('.seg').id;if(seg==='segTheme')S.theme=ds.v;if(seg==='segFs')S.fs=ds.v;if(seg==='segHij'){S.hij=+ds.v;renderToday()}save();applyPrefs();return}
+ switch(t.id){
+  case 'nextQuote':S.q++;save();renderToday();break;
+  case 'zUndo':if(zHist.length&&S.zk.n>0){zHist.pop();S.zk.n--;D(today).z=Math.max(0,D(today).z-1);save();drawZ()}break;
+  case 'zReset':S.zk.n=0;zHist=[];save();drawZ();break;
+  case 'zVib':S.zk.vib=!S.zk.vib;save();drawZ();break;
+  case 'zAdd':{const n=$('zName').value.trim(),g=parseInt($('zTarget').value)||0;if(!n){toast('Zikrin adını yaz');break}S.zk.custom.push([n,g]);S.zk.sel=allPre().length-1;S.zk.n=0;$('zName').value='';$('zTarget').value='';save();renderZikir();break}
+  case 'esMark':{const day=esDay();S.es.marked=S.es.marked.includes(day)?S.es.marked.filter(x=>x!==day):S.es.marked.concat(day);save();renderEsma();break}
+  case 'favTile':favOnly=!favOnly;renderEsma();break;
+  case 'randTile':esSheet(Math.floor(Math.random()*99));break;
+  case 'amelEdit':sheet('amel');break;
+  case 'amGo':S.amel=$('amIn').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,20);save();closeSheet();renderDaha();renderToday();break;
+  case 'bkCopy':navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast('Yedek panoya kopyalandı'),()=>sheet('restore'));break;
+  case 'rsGo':try{const o=JSON.parse($('rsIn').value);if(!o||typeof o!=='object'||!o.days)throw 0;S=Object.assign({},DEF,o);save();closeSheet();renderAll();toast('Yedek yüklendi')}catch(er){toast('Yedek metni okunamadı')}break;
+  case 'tkGo':if(!tk.length){toast('En az bir esma seç');break}{const sum=tk.reduce((a,b)=>a+esEb(b),0),nm='Terkip: '+tk.map(x=>ESMA[x][1].replace(/^\w+-/,'')).join(' · ');S.zk.custom.push([nm,sum]);S.zk.sel=allPre().length-1;S.zk.n=0;save();closeSheet();location.hash='zikir'}break;
+  case 'geo':if(!navigator.geolocation){toast('Konum desteklenmiyor');break}navigator.geolocation.getCurrentPosition(p=>{S.custom={n:'Konumum',lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),tz:devTz};afterLoc()},()=>toast('Konum izni alınamadı; şehir seç ya da koordinat gir'),{timeout:8000});break;
+  case 'cSave':{const la=parseFloat($('cLat').value),ln=parseFloat($('cLng').value);if(!(la>=-66&&la<=66&&ln>=-180&&ln<=180)){toast('Geçerli koordinat gir');break}S.custom={n:$('cName').value.trim()||'Özel konum',lat:la,lng:ln,tz:devTz};afterLoc();break}
+  case 'sensor':startSensor();break;
+ }
+});
+function afterLoc(){today=ymd(L0());D(today);heroCache={};save();closeSheet();renderAll();toast('Konum: '+loc().n)}
+document.addEventListener('change',e=>{if(e.target.id==='cSel'){S.city=+e.target.value;S.custom=null;afterLoc()}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='niyet'){D(today).niyet=t.value;save();renderToday()}
+ if(t.id==='sukur'){D(today).sukur=t.value;save()}
+ if(t.id==='uname'){S.name=t.value.trim().slice(0,30);save();renderToday()}
+ if(t.id==='esQ')renderEsma();
+ if(t.id==='heading'){heading=+t.value;renderQibla()}
+ if(t.id==='ebIn'){const v=t.value,sum=ebced(v);$('ebOut').innerHTML=v?`<div class="row" style="flex-wrap:wrap;gap:6px">${[...v].filter(c=>EB[c]).map(c=>`<span class="chip"><span class="ar">${esc(c)}</span> ${EB[c]}</span>`).join('')}</div><h2 style="margin-top:12px">Toplam: ${sum}</h2>${(()=>{const m=ESMA.map((e,i)=>[e,esEb(i)]).filter(x=>x[1]===sum);return m.length?`<p class="mini">Aynı değerdeki esma: ${m.map(x=>x[0][1]).join(', ')}</p>`:''})()}`:''}
+});
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key===' '&&$('v-zikir').classList.contains('on')&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();tapZ()}});
+$('tap').addEventListener('click',tapZ);
+function startSensor(){
+ const go=()=>{addEventListener('deviceorientationabsolute',onOri,true);addEventListener('deviceorientation',onOri,true);toast('Telefonu yatay tut ve döndür')};
+ try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(r=>r==='granted'?go():toast('Pusula izni verilmedi'),()=>toast('Pusula bu görünümde kullanılamıyor; kaydırıcıyı kullan'))}else go()}catch(er){toast('Pusula kullanılamıyor; kaydırıcıyı kullan')}
+}
+function onOri(ev){let h=ev.webkitCompassHeading;if(h==null&&ev.alpha!=null&&(ev.absolute||ev.type==='deviceorientationabsolute'))h=360-ev.alpha;if(h==null)return;heading=Math.round(h)%360;$('heading').value=heading;renderQibla()}
+
+/* ---------- routing ---------- */
+const VIEWS=['bugun','namaz','zikir','esmalar','daha'];
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='bugun';
+ VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ ({bugun:renderToday,namaz:renderNamaz,zikir:renderZikir,esmalar:renderEsma,daha:renderDaha})[v]();scrollTo(0,0)}
+function renderAll(){applyPrefs();renderToday();route()}
+addEventListener('hashchange',route);
+renderAll();
+setInterval(renderHero,1000);
+}
+
+</script>
+</body>
+</html>
